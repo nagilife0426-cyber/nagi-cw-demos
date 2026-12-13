@@ -260,6 +260,10 @@ br.pc{display:none}
 .plan-info{margin-top:14px;padding:12px 14px;background:var(--base);border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.65}
 .plan-info:empty{display:none}
 .plan-info b{font-size:15px}
+.party-note{font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.6}
+.p-head{font-weight:800;font-size:15px;margin:22px 0 10px;color:var(--ink)}
+h4.p-head2{font-size:16px;font-weight:800;margin:30px 0 4px;padding-top:22px;border-top:2px solid var(--line)}
+.bill .subtotal{font-weight:700;border-top:1px solid var(--line);padding-top:4px;margin-top:2px}
 .plan-d{font-family:var(--num);font-size:22px;font-weight:600;line-height:1.1}
 .sf-label{font-size:14px;font-weight:800;margin-bottom:6px}
 .cat.sf{grid-template-columns:1.4fr 1fr 1fr;margin-bottom:16px}
@@ -743,12 +747,30 @@ dl.lines dd .muted{color:var(--sub)}
         <div class="panel" data-step="1">
           <h3 tabindex="-1">STEP1　コースを選ぶ</h3>
           <p class="lead">全16コース・税込。予約枠は施術時間＋30分です。</p>
+          <fieldset>
+            <legend class="sr">ご予約人数</legend>
+            <div class="cat" role="radiogroup" aria-label="ご予約人数">
+              <label><input type="radio" name="party" value="1" checked><span>1名様</span></label>
+              <label><input type="radio" name="party" value="2"><span>2名様</span></label>
+            </div>
+            <p class="party-note">3名様以上でのご予約は、お電話（<a href="tel:0727140542">072-714-0542</a>）で承ります。</p>
+          </fieldset>
+          <p class="p-head" id="p1-head" hidden>お1人目のコース</p>
           <div class="cat" role="radiogroup" aria-label="コースの種類">
             <label><input type="radio" name="cat" value="fb" checked><span>フットマッサージ<br>＆ボディケア</span></label>
             <label><input type="radio" name="cat" value="b"><span>ボディケア</span></label>
           </div>
           <fieldset><legend class="sr">コース（時間と料金）</legend><div class="opts" id="plan-opts"></div></fieldset>
           <p class="plan-info" id="plan-info" aria-live="polite"></p>
+          <div id="p2-block" hidden>
+            <p class="p-head">お2人目（同行者）のコース</p>
+            <div class="cat" role="radiogroup" aria-label="同行者のコースの種類">
+              <label><input type="radio" name="cat2" value="fb" checked><span>フットマッサージ<br>＆ボディケア</span></label>
+              <label><input type="radio" name="cat2" value="b"><span>ボディケア</span></label>
+            </div>
+            <fieldset><legend class="sr">同行者のコース（時間と料金）</legend><div class="opts" id="plan-opts2"></div></fieldset>
+            <p class="plan-info" id="plan-info2" aria-live="polite"></p>
+          </div>
           <p class="err" role="alert" data-err="1"></p>
         </div>
 
@@ -816,6 +838,35 @@ dl.lines dd .muted{color:var(--sub)}
               <label class="opt"><input type="radio" name="first" value="no"><span class="opt-body"><span class="t">いいえ<span class="s">2回目以降です</span></span></span></label>
             </div>
           </fieldset>
+          <div id="p2-req" hidden>
+            <h4 class="p-head2">お2人目（同行者）のご要望</h4>
+            <p class="lead">同行者の分も、3つとも選んでください。</p>
+            <fieldset class="q" id="q-staff2">
+              <legend>⑤ 担当者（同行者）<span class="req">必須</span></legend>
+              <div class="opts four">
+                <label class="opt"><input type="radio" name="staff2" value="all"><span class="opt-body"><span class="t">すべての担当者<span class="s">空いている担当者（指名なしと同じ扱い）</span></span></span></label>
+                <label class="opt"><input type="radio" name="staff2" value="nishiuchi"><span class="opt-body"><span class="t">西内<span class="s">オーナー</span></span></span></label>
+                <label class="opt"><input type="radio" name="staff2" value="natsuki"><span class="opt-body"><span class="t">夏希<span class="s">女性セラピスト</span></span></span></label>
+                <label class="opt"><input type="radio" name="staff2" value="none"><span class="opt-body"><span class="t">指名なし<span class="s">お店におまかせ</span></span></span></label>
+              </div>
+            </fieldset>
+            <fieldset class="q" id="q-addon2">
+              <legend>⑥ 首肩コンディショニングと頭ほぐしの追加（同行者）<span class="req">必須</span></legend>
+              <p class="hint">追加すると、施術時間の後半約30分を首肩と頭のケアにあてます（時間は延びません）。</p>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="addon2" value="yes"><span class="opt-body"><span class="t">はい<span class="s">合計に＋¥550（税込）</span></span></span></label>
+                <label class="opt"><input type="radio" name="addon2" value="no"><span class="opt-body"><span class="t">いいえ<span class="s">追加しない</span></span></span></label>
+              </div>
+            </fieldset>
+            <fieldset class="q" id="q-first2">
+              <legend>⑦ 当店のご利用は初めてですか（同行者）<span class="req">必須</span></legend>
+              <p class="hint">「はい」を選ぶと、初回WEB価格のあるコースは同行者の合計金額に反映されます。</p>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="first2" value="yes"><span class="opt-body"><span class="t">はい<span class="s">初めて利用します</span></span></span></label>
+                <label class="opt"><input type="radio" name="first2" value="no"><span class="opt-body"><span class="t">いいえ<span class="s">2回目以降です</span></span></span></label>
+              </div>
+            </fieldset>
+          </div>
           <p class="err" role="alert" data-err="3"></p>
         </div>
 
@@ -1055,7 +1106,7 @@ var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 var dim=new Date(today.getFullYear(),today.getMonth()+2,0).getDate();
 var last=new Date(today.getFullYear(),today.getMonth()+1,Math.min(today.getDate(),dim)); /* 1か月先まで（翌月に同じ日がなければ月末） */
 
-var S={step:1,maxStep:1,cat:"fb",plan:null,date:null,start:null,week:0,openHour:null,sf:"all",staff:null,addon:null,review:null,first:null};
+var S={step:1,maxStep:1,cat:"fb",plan:null,date:null,start:null,week:0,openHour:null,sf:"all",staff:null,addon:null,review:null,first:null,n:1,p2:{cat:"fb",plan:null,staff:null,addon:null,first:null}};
 var planById=function(id){for(var i=0;i<PLANS.length;i++)if(PLANS[i].id===id)return PLANS[i];return null};
 
 /* ===== ダミーの空き状況（日付から決まる疑似乱数。形式は実物＝1時間ごと○△×、15分刻みの開始時刻） ===== */
@@ -1076,7 +1127,17 @@ function busy(d,who){
 function inRange(d){return d>=today&&d<=last}
 function nowMin(){var n=new Date();return Math.ceil((n.getHours()*60+n.getMinutes())/15)*15}
 function free(d,t,len,who){var b=busy(d,who);for(var i=0;i<b.length;i++){if(t<b[i][1]&&t+len>b[i][0])return false}return true}
+/* 2名同時：担当者2名が同時に対応できる（各人の枠長で両担当者が空いている）開始時刻だけ可 */
+function canStart2(d,t){
+  var p=planById(S.plan),q=planById(S.p2.plan);if(!p||!q)return false;
+  var l1=p.min+BUF,l2=q.min+BUF;
+  if(!inRange(d)||t<OPEN||t+l1>CLOSE||t+l2>CLOSE)return false;
+  if(d.getTime()===today.getTime()&&t<nowMin())return false;
+  if(S.sf==="nishiuchi"||S.sf==="natsuki"){var o=S.sf==="nishiuchi"?"natsuki":"nishiuchi";return free(d,t,l1,S.sf)&&free(d,t,l2,o)}
+  return (free(d,t,l1,"nishiuchi")&&free(d,t,l2,"natsuki"))||(free(d,t,l1,"natsuki")&&free(d,t,l2,"nishiuchi"));
+}
 function canStart(d,t,len,who){
+  if(S.n===2&&S.p2.plan)return canStart2(d,t);
   if(!inRange(d)||t<OPEN||t+len>CLOSE)return false;
   if(d.getTime()===today.getTime()&&t<nowMin())return false;
   who=who||S.sf;
@@ -1086,19 +1147,23 @@ function canStart(d,t,len,who){
 function startsIn(d,h,len){var a=[];for(var q=0;q<4;q++){var t=h*60+q*15;a.push({t:t,ok:canStart(d,t,len)})}return a}
 
 /* ===== 合計金額 ===== */
-function bill(){
-  var p=planById(S.plan);if(!p)return null;
-  var firstOk=S.first==="yes"&&!!p.first;
-  var base=p.price,disc=firstOk?p.price-p.first:0,add=S.addon==="yes"?ADDON:0;
-  return {p:p,base:base,disc:disc,add:add,total:base-disc+add,firstNA:S.first==="yes"&&!p.first};
+function billFor(planId,addon,first){
+  var p=planById(planId);if(!p)return null;
+  var firstOk=first==="yes"&&!!p.first;
+  var base=p.price,disc=firstOk?p.price-p.first:0,add=addon==="yes"?ADDON:0;
+  return {p:p,base:base,disc:disc,add:add,total:base-disc+add,firstNA:first==="yes"&&!p.first};
 }
+function bill(){return billFor(S.plan,S.addon,S.first)}
+function bill2(){return S.n===2?billFor(S.p2.plan,S.p2.addon,S.p2.first):null}
 function planName(p){return CATS[p.cat]+" "+p.min+"分"}
 function slotText(){
   if(!S.date||S.start==null)return "";
-  var p=planById(S.plan),len=p.min+BUF;
-  return jdate(parseIso(S.date))+" "+hm(S.start)+"〜"+hm(S.start+len);
+  var p=planById(S.plan),base=jdate(parseIso(S.date))+" "+hm(S.start);
+  if(S.n===2){var q=planById(S.p2.plan);if(q&&q.min!==p.min)return base+"〜（お1人目 "+hm(S.start+p.min+BUF)+"まで／お2人目 "+hm(S.start+q.min+BUF)+"まで）"}
+  return base+"〜"+hm(S.start+p.min+BUF);
 }
 function linesHTML(withUser){
+  if(S.n===2)return linesHTML2(withUser);
   var p=planById(S.plan),b=bill(),h='<dl class="lines">';
   var row=function(k,v){h+='<div><dt>'+k+'</dt><dd>'+v+'</dd></div>'};
   var none='<span class="muted">未選択</span>';
@@ -1126,6 +1191,40 @@ function linesHTML(withUser){
   }
   return h;
 }
+function linesHTML2(withUser){
+  var p=planById(S.plan),q=planById(S.p2.plan),b1=bill(),b2=bill2(),h='<dl class="lines">';
+  var row=function(k,v){h+='<div><dt>'+k+'</dt><dd>'+v+'</dd></div>'};
+  var none='<span class="muted">未選択</span>';
+  row("人数","2名様");
+  row("コース（お1人目）",p?planName(p)+(S.review==="yes"?'＋5分<span class="muted">（クチコミ特典）</span>':'')+'<br><span class="muted">予約枠 '+dur(p.min+BUF)+'（施術'+p.min+'分＋30分）</span>':none);
+  row("日時",slotText()||none);
+  row("担当者（お1人目）",S.staff?LABEL.staff[S.staff]:none);
+  row("首肩・頭（お1人目）",S.addon?LABEL.addon[S.addon]:none);
+  row("クチコミ特典",S.review?LABEL.review[S.review]:none);
+  row("ご利用（お1人目）",S.first?LABEL.first[S.first]:none);
+  row("コース（お2人目）",q?planName(q)+'<br><span class="muted">予約枠 '+dur(q.min+BUF)+'（施術'+q.min+'分＋30分）</span>':none);
+  row("担当者（お2人目）",S.p2.staff?LABEL.staff[S.p2.staff]:none);
+  row("首肩・頭（お2人目）",S.p2.addon?LABEL.addon[S.p2.addon]:none);
+  row("ご利用（お2人目）",S.p2.first?LABEL.first[S.p2.first]:none);
+  if(withUser){
+    row("お名前",esc($("#f-name").value.trim())||none);
+    row("電話番号",esc($("#f-tel").value.trim())||none);
+    row("メール",esc($("#f-mail").value.trim())||none);
+  }
+  h+='</dl>';
+  var blk=function(tag,b){
+    if(!b)return "";
+    var s='<div><span>'+tag+' コース料金</span><span>'+yen(b.base)+'</span></div>';
+    if(b.disc)s+='<div class="minus"><span>'+tag+' 初回WEB価格</span><span>−'+yen(b.disc)+'</span></div>';
+    if(b.add)s+='<div><span>'+tag+' 首肩・頭ほぐし</span><span>＋'+yen(b.add)+'</span></div>';
+    s+='<div class="subtotal"><span>'+tag+' 小計（税込）</span><span>'+yen(b.total)+'</span></div>';
+    if(b.add&&b.p.min<=45)s+='<span class="memo">'+tag+'：このコースでは、施術の'+(b.p.min<=30?'ほぼ全体':'大半')+'が首肩コンディショニングと頭ほぐしになります（扱いは店舗様に確認中）。</span>';
+    if(b.firstNA)s+='<span class="memo">'+tag+'：このコースには初回価格の掲載がないため、通常料金です。</span>';
+    return s;
+  };
+  if(b1)h+='<div class="bill">'+blk("お1人目",b1)+blk("お2人目",b2)+'<div class="total"><span>合計（税込）</span><b>'+yen(b1.total+(b2?b2.total:0))+'</b></div></div>';
+  return h;
+}
 function esc(s){return s.replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
 /* ===== 描画 ===== */
@@ -1140,10 +1239,22 @@ function renderPlans(){
   var sp=planById(S.plan),info=$("#plan-info");
   info.innerHTML=sp?'<b>'+planName(sp)+'</b>　'+yen(sp.price)+(sp.first?'（初回WEB価格 '+yen(sp.first)+'）':'')+'<br>予約枠 '+dur(sp.min+BUF)+'（施術'+sp.min+'分＋30分）'+(sp.note?'<br>内訳：'+sp.note:''):'';
 }
+function renderPlans2(){
+  var box=$("#plan-opts2"),h="";
+  PLANS.forEach(function(p){
+    if(p.cat!==S.p2.cat)return;
+    h+='<label class="opt plan"><input type="radio" name="plan2" value="'+p.id+'"'+(S.p2.plan===p.id?" checked":"")+' aria-label="同行者 '+planName(p)+' '+yen(p.price)+(p.first?'（初回WEB '+yen(p.first)+'）':'')+'"><span class="opt-body">'
+      +'<span class="plan-d">'+p.min+'<small>分</small></span><b class="pp">'+yen(p.price)+'</b>'+(p.first?'<small class="pf">初回 '+yen(p.first)+'</small>':'')+'</span></label>';
+  });
+  box.innerHTML=h;
+  var sp=planById(S.p2.plan),info=$("#plan-info2");
+  info.innerHTML=sp?'<b>'+planName(sp)+'</b>　'+yen(sp.price)+(sp.first?'（初回WEB価格 '+yen(sp.first)+'）':'')+'<br>予約枠 '+dur(sp.min+BUF)+'（施術'+sp.min+'分＋30分）'+(sp.note?'<br>内訳：'+sp.note:''):'';
+}
 function renderCal(){
   var p=planById(S.plan);if(!p)return;
   var len=p.min+BUF,start=addDays(today,S.week*7);
-  $("#cal-lead").textContent=planName(p)+"の予約枠 "+dur(len)+"（施術"+p.min+"分＋30分）で、"+(S.sf==="all"?"どちらかの担当者":LABEL.staff[S.sf])+"が空いている開始時刻を表示しています。";
+  if(S.n===2){var q2=planById(S.p2.plan);$("#cal-lead").textContent=planName(p)+"＋"+(q2?planName(q2):"同行者のコース")+"の2名様同時予約です。同時に2名分の枠が空いている開始時刻を表示しています。"}
+  else $("#cal-lead").textContent=planName(p)+"の予約枠 "+dur(len)+"（施術"+p.min+"分＋30分）で、"+(S.sf==="all"?"どちらかの担当者":LABEL.staff[S.sf])+"が空いている開始時刻を表示しています。";
   var end=addDays(start,6);
   $("#cal-range").textContent=(start.getMonth()+1)+"月"+start.getDate()+"日〜"+(end.getMonth()+1)+"月"+end.getDate()+"日";
   $("#cal-prev").disabled=S.week<=0;
@@ -1181,16 +1292,23 @@ function renderStarts(){
   });
   box.innerHTML=h+'</ul>';box.hidden=false;
 }
-function renderPicked(){$("#picked").textContent=slotText()?slotText()+"（予約枠 "+dur(planById(S.plan).min+BUF)+"）":""}
+function renderPicked(){
+  if(!slotText()){$("#picked").textContent="";return}
+  var txt=slotText()+"（予約枠 "+dur(planById(S.plan).min+BUF);
+  if(S.n===2&&planById(S.p2.plan))txt+="／お2人目 "+dur(planById(S.p2.plan).min+BUF);
+  $("#picked").textContent=txt+"）";
+}
 function renderSum(){
   $("#sum-list").innerHTML=linesHTML(false);
   var b=bill(),mini=$("#sum-mini");
   if(!b){mini.innerHTML='<b>コースを選んでください</b><span>全16コース・税込</span>'}
   else{
+    var b2=bill2(),gt=b.total+(b2?b2.total:0);
     var sub=b.p.min+"分 "+CATS[b.p.cat];
     if(S.date&&S.start!=null){var d=parseIso(S.date);sub=(d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+"）"+hm(S.start)+"・"+sub}
-    if(b.disc)sub="初回価格・"+sub;
-    mini.innerHTML='<b>'+yen(b.total)+'<small>税込</small></b><span>'+sub+'</span>';
+    if(b.disc||(b2&&b2.disc))sub="初回価格・"+sub;
+    if(S.n===2)sub="2名様・"+sub;
+    mini.innerHTML='<b>'+yen(gt)+'<small>税込</small></b><span>'+sub+'</span>';
   }
   if(S.step===4)$("#confirm-body").innerHTML=linesHTML(false);
 }
@@ -1222,20 +1340,26 @@ function setStep(n,focus){
 }
 function err(n,msg){$('[data-err="'+n+'"]').textContent=msg}
 var STAFF_SUB={nishiuchi:"オーナー",natsuki:"女性セラピスト"};
+var STAFF_SUB={nishiuchi:"オーナー",natsuki:"女性セラピスト"};
 function updateStaffOpts(){
-  var p=planById(S.plan);if(!p||!S.date||S.start==null)return;
-  var d=parseIso(S.date),len=p.min+BUF;
-  STAFF.forEach(function(w){
-    var inp=$('input[name="staff"][value="'+w+'"]'),ok=free(d,S.start,len,w);
-    inp.disabled=!ok;
-    inp.parentNode.querySelector(".s").textContent=ok?STAFF_SUB[w]:"この時間は担当できません";
-    if(!ok&&S.staff===w){S.staff=null;inp.checked=false}
-  });
+  var upd=function(name,planId,other){
+    var p=planById(planId);if(!p||!S.date||S.start==null)return;
+    var d=parseIso(S.date),len=p.min+BUF;
+    STAFF.forEach(function(w){
+      var inp=$('input[name="'+name+'"][value="'+w+'"]');if(!inp)return;
+      var ok=free(d,S.start,len,w)&&!(S.n===2&&other===w);
+      inp.disabled=!ok;
+      inp.parentNode.querySelector(".s").textContent=ok?STAFF_SUB[w]:"この時間は担当できません";
+      if(!ok){var cur=name==="staff"?S.staff:S.p2.staff;if(cur===w){if(name==="staff")S.staff=null;else S.p2.staff=null;inp.checked=false}}
+    });
+  };
+  upd("staff",S.plan,S.n===2?S.p2.staff:null);
+  if(S.n===2)upd("staff2",S.p2.plan,S.staff);
 }
 
 /* ===== 入力チェック ===== */
 function check(n){
-  if(n===1){if(!S.plan){err(1,"コースを選んでください。");return false}}
+  if(n===1){if(!S.plan){err(1,"コースを選んでください。");return false}if(S.n===2&&!S.p2.plan){err(1,"お2人目（同行者）のコースも選んでください。");return false}}
   if(n===2){
     var p=planById(S.plan);
     if(!S.date||S.start==null){err(2,"空き状況の○か△を押して、開始時刻を選んでください。");return false}
@@ -1245,6 +1369,15 @@ function check(n){
     var miss=[["staff","①担当者"],["addon","②首肩・頭ほぐしの追加"],["review","③クチコミ特典"],["first","④初めてかどうか"]].filter(function(q){return !S[q[0]]});
     if(miss.length){err(3,"まだ選ばれていない項目があります："+miss.map(function(q){return q[1]}).join("、"));var el=$("#q-"+miss[0][0]+" input:not(:disabled)");if(el)el.focus();return false}
     if((S.staff==="nishiuchi"||S.staff==="natsuki")&&!free(parseIso(S.date),S.start,planById(S.plan).min+BUF,S.staff)){err(3,"選んだ日時は"+LABEL.staff[S.staff]+"が担当できません。担当者を変えるか、日時を選び直してください。");return false}
+    if(S.n===2){
+      var miss2=[];
+      if(!S.p2.staff)miss2.push("⑤担当者（同行者）");
+      if(!S.p2.addon)miss2.push("⑥首肩・頭ほぐしの追加（同行者）");
+      if(!S.p2.first)miss2.push("⑦初めてかどうか（同行者）");
+      if(miss2.length){err(3,"同行者分でまだ選ばれていない項目があります："+miss2.join("、"));var el2=$("#q-staff2 input:not(:disabled)");if(el2)el2.focus();return false}
+      if((S.p2.staff==="nishiuchi"||S.p2.staff==="natsuki")&&S.staff===S.p2.staff){err(3,"お1人目と同行者は、同じ担当者を同時には選べません。");return false}
+      if((S.p2.staff==="nishiuchi"||S.p2.staff==="natsuki")&&!free(parseIso(S.date),S.start,planById(S.p2.plan).min+BUF,S.p2.staff)){err(3,"選んだ日時は同行者の担当者（"+LABEL.staff[S.p2.staff]+"）が担当できません。担当者を変えるか、日時を選び直してください。");return false}
+    }
   }
   if(n===4){
     var fn=$("#f-name"),ft=$("#f-tel"),fm=$("#f-mail"),ok=true,first=null;
@@ -1270,6 +1403,24 @@ $$(".rsv-steps button").forEach(function(b){b.addEventListener("click",function(
 })});
 $("#rsv-form").addEventListener("submit",function(e){e.preventDefault();goNext()});
 $$('input[name="cat"]').forEach(function(r){r.addEventListener("change",function(){S.cat=r.value;renderPlans()})});
+$$('input[name="party"]').forEach(function(r){r.addEventListener("change",function(){
+  S.n=+r.value;
+  $("#p2-block").hidden=S.n!==2;$("#p1-head").hidden=S.n!==2;$("#p2-req").hidden=S.n!==2;
+  if(S.plan&&S.date&&S.start!=null&&!canStart(parseIso(S.date),S.start,planById(S.plan).min+BUF)){S.date=null;S.start=null;S.openHour=null;if(S.maxStep>2)S.maxStep=2}
+  renderPlans2();renderPicked();renderSum();err(1,"");
+})});
+$$('input[name="cat2"]').forEach(function(r){r.addEventListener("change",function(){S.p2.cat=r.value;renderPlans2()})});
+$("#plan-opts2").addEventListener("change",function(e){
+  if(e.target.name!=="plan2")return;
+  selectPlan2(e.target.value);err(1,"");
+});
+function selectPlan2(id){
+  var p=planById(id);if(!p)return;
+  S.p2.plan=id;S.p2.cat=p.cat;
+  $$('input[name="cat2"]').forEach(function(r){r.checked=r.value===p.cat});
+  if(S.plan&&S.date&&S.start!=null&&!canStart(parseIso(S.date),S.start,planById(S.plan).min+BUF)){S.date=null;S.start=null;S.openHour=null;if(S.maxStep>2){S.maxStep=2;setStep(S.step,false)}}
+  renderPlans2();renderPicked();renderSum();
+}
 $("#plan-opts").addEventListener("change",function(e){
   if(e.target.name!=="plan")return;
   selectPlan(e.target.value);err(1,"");
@@ -1303,14 +1454,18 @@ $("#starts").addEventListener("click",function(e){
   var nb=$('#starts button[data-t="'+S.start+'"]');if(nb)nb.focus();
 });
 ["staff","addon","review","first"].forEach(function(k){
-  $$('input[name="'+k+'"]').forEach(function(r){r.addEventListener("change",function(){S[k]=r.value;if(k==="staff"){S.autoStaff=false;S.manualStaff=r.value}renderSum();if(S.step===3)err(3,"")})});
+  $$('input[name="'+k+'"]').forEach(function(r){r.addEventListener("change",function(){S[k]=r.value;if(k==="staff"){S.autoStaff=false;S.manualStaff=r.value;if(S.step===3)updateStaffOpts()}renderSum();if(S.step===3)err(3,"")})});
+});
+["staff2","addon2","first2"].forEach(function(k){
+  $$('input[name="'+k+'"]').forEach(function(r){r.addEventListener("change",function(){S.p2[k.slice(0,-1)]=r.value;if(S.step===3)updateStaffOpts();renderSum();if(S.step===3)err(3,"")})});
 });
 function resetAll(){
-  S={step:1,maxStep:1,cat:"fb",plan:null,date:null,start:null,week:0,openHour:null,sf:"all",staff:null,addon:null,review:null,first:null};
-  $$('#rsv input[type="radio"]').forEach(function(r){r.checked=(r.name==="cat"&&r.value==="fb")||(r.name==="sf"&&r.value==="all");r.disabled=false});
-  STAFF.forEach(function(w){$('input[name="staff"][value="'+w+'"]').parentNode.querySelector(".s").textContent=STAFF_SUB[w]});
+  S={step:1,maxStep:1,cat:"fb",plan:null,date:null,start:null,week:0,openHour:null,sf:"all",staff:null,addon:null,review:null,first:null,n:1,p2:{cat:"fb",plan:null,staff:null,addon:null,first:null}};
+  $$('#rsv input[type="radio"]').forEach(function(r){r.checked=(r.name==="cat"&&r.value==="fb")||(r.name==="cat2"&&r.value==="fb")||(r.name==="sf"&&r.value==="all")||(r.name==="party"&&r.value==="1");r.disabled=false});
+  $("#p2-block").hidden=true;$("#p1-head").hidden=true;$("#p2-req").hidden=true;
+  ["staff","staff2"].forEach(function(nm){STAFF.forEach(function(w){var inp=$('input[name="'+nm+'"][value="'+w+'"]');if(inp)inp.parentNode.querySelector(".s").textContent=STAFF_SUB[w]})});
   $("#rsv-form").reset();$$("#rsv-form input").forEach(function(i){i.removeAttribute("aria-invalid")});$$(".ferr").forEach(function(e){e.textContent=""});
-  renderPlans();renderPicked();
+  renderPlans();renderPlans2();renderPicked();
 }
 $("#restart").addEventListener("click",function(){resetAll();setStep(1,true)});
 /* 料金表のコースから予約へ（完了後に押した場合は新しい予約として始める） */
@@ -1325,7 +1480,7 @@ if("IntersectionObserver" in window){
   var fb=$("#fixbar");
   new IntersectionObserver(function(es){es.forEach(function(en){fb.classList.toggle("is-hidden",en.isIntersecting)})},{rootMargin:"0px 0px -30% 0px"}).observe($("#rsv"));
 }
-renderPlans();setStep(1,false);
+renderPlans();renderPlans2();setStep(1,false);
 })();
 </script>
 </body>
